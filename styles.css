@@ -1,0 +1,1256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+:root {
+    --black: #111;
+    --ink: #1a1a1a;
+    --paper: #f3f2ef;
+    --white: #fff;
+    --grey: #858585;
+    --line: #d7d5d1;
+    --display: "Manrope",sans-serif;
+    --body: "DM Sans",sans-serif
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px
+}
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 4
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+button,input,textarea,select {
+    font: inherit
+}
+
+.announcement {
+    height: 31px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--black);
+    color: #bcbcbc;
+    font-size: 9px;
+    letter-spacing: 1.3px
+}
+
+.site-header {
+    height: 83px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 20
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.brand-mark {
+    font: 800 28px var(--display);
+    letter-spacing: -2px
+}
+
+.brand-mark span,.footer-brand span {
+    color: #777
+}
+
+.brand-name {
+    font: 700 9px/1.35 var(--display);
+    letter-spacing: 1.2px
+}
+
+.brand-name small {
+    font-size: 8px;
+    color: var(--grey);
+    letter-spacing: 2px
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px
+}
+
+.main-nav>a {
+    font-size: 11px;
+    font-weight: 600
+}
+
+.main-nav>a:not(.nav-cta):hover,.footer a:hover {
+    opacity: .55
+}
+
+.nav-cta {
+    border: 1px solid var(--ink);
+    padding: 11px 17px
+}
+
+.nav-cta span {
+    margin-left: 16px
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 22px
+}
+
+.hero {
+    padding: 94px 6.5% 28px;
+    min-height: 690px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 5%;
+    align-items: center
+}
+
+.hero-copy {
+    padding: 30px 0
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #777
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: #777;
+    vertical-align: middle;
+    margin-right: 10px
+}
+
+h1,h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -.075em;
+    line-height: 1.02
+}
+
+h1 {
+    font-size: clamp(65px,8.6vw,125px);
+    margin: 35px 0 40px
+}
+
+h1 em,h2 em {
+    font-style: normal;
+    color: #858585
+}
+
+.hero-bottom {
+    display: flex;
+    align-items: end;
+    gap: 35px
+}
+
+.hero-intro {
+    max-width: 350px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8
+}
+
+.round-link {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border: 1px solid #aaa;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    transition: .25s
+}
+
+.round-link span {
+    font-size: 20px
+}
+
+.round-link:hover {
+    background: var(--black);
+    color: white;
+    border-color: var(--black)
+}
+
+.hero-art {
+    height: 475px;
+    background: #171717;
+    color: #eee;
+    position: relative;
+    padding: 22px 25px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.hero-art:before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    right: -100px;
+    top: 60px
+}
+
+.hero-art:after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    right: -50px;
+    top: 110px
+}
+
+.hero-art-top,.hero-art-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1
+}
+
+.hero-art-type {
+    font: 800 clamp(50px,6vw,85px)/.92 var(--display);
+    letter-spacing: -.09em;
+    position: relative;
+    z-index: 1
+}
+
+.hero-art-type span {
+    color: #777
+}
+
+.hero-meta {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 8px;
+    letter-spacing: 1.5px
+}
+
+.section-wrap {
+    padding: 115px 9%
+}
+
+.intro {
+    padding-top: 140px;
+    padding-bottom: 145px
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 10%;
+    margin-top: 28px
+}
+
+.intro h2,.section-head h2,.studio h2,.contact h2 {
+    font-size: clamp(48px,6vw,82px)
+}
+
+.intro-text {
+    padding-top: 12px;
+    max-width: 430px;
+    color: #666;
+    font-size: 14px
+}
+
+.intro-text p+p {
+    margin-top: 18px
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 25px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 6px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700
+}
+
+.text-link span {
+    margin-left: 16px
+}
+
+.services {
+    background: #e9e8e4
+}
+
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 55px
+}
+
+.section-head h2 {
+    margin-top: 20px
+}
+
+.section-note {
+    font-size: 16px;
+    color: #777;
+    line-height: 1.8
+}
+
+.service-list {
+    border-top: 1px solid #c8c6c1
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 55px 1.2fr 1fr 30px;
+    align-items: center;
+    gap: 15px;
+    padding: 24px 0;
+    border-bottom: 1px solid #c8c6c1;
+    transition: padding .25s
+}
+
+.service-row:hover {
+    padding-left: 12px;
+    padding-right: 12px
+}
+
+.service-no,.service-desc {
+    font-size: 10px;
+    color: #777
+}
+
+.service-title {
+    font: 600 clamp(20px,2.6vw,34px) var(--display);
+    letter-spacing: -1.5px
+}
+
+.service-arrow {
+    font-size: 22px;
+    text-align: right
+}
+
+.work {
+    background: var(--paper)
+}
+
+.filters {
+    display: flex;
+    gap: 9px;
+    margin: -25px 0 35px
+}
+
+.filter {
+    padding: 9px 17px;
+    border: 1px solid #ccc;
+    background: transparent;
+    border-radius: 30px;
+    font-size: 10px;
+    cursor: pointer
+}
+
+.filter.active,.filter:hover {
+    background: var(--black);
+    border-color: var(--black);
+    color: white
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px 24px
+}
+
+.project-card:nth-child(3) {
+    grid-column: 1/-1;
+    width: calc(50% - 12px)
+}
+
+.project-visual {
+    height: auto;
+    aspect-ratio: 1.22;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;
+    overflow: hidden
+}
+
+.visual-kicker,.visual-caption {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 2
+}
+
+.visual-one {
+    background: #bcbcb8;
+    color: #171717
+}
+
+.tee-art {
+    align-self: center;
+    text-align: center;
+    font: 800 90px/.8 var(--display);
+    letter-spacing: -9px;
+    transform: rotate(-8deg);
+    text-shadow: 8px 9px 0 #888
+}
+
+.tee-art b {
+    font-size: 130px;
+    color: #eee
+}
+
+.visual-two {
+    background: #222;
+    color: #eee
+}
+
+.identity-art {
+    font: 800 clamp(60px,9vw,125px)/.78 var(--display);
+    letter-spacing: -.1em
+}
+
+.identity-art i {
+    font-style: normal;
+    color: #777
+}
+
+.visual-three {
+    background: #d1d0cc;
+    color: #222
+}
+
+.digital-art {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 800 65px var(--display);
+    letter-spacing: -7px
+}
+
+.digital-art span:last-child {
+    font-size: 24px;
+    letter-spacing: -1px;
+    line-height: 1.1
+}
+
+.project-caption {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px
+}
+
+.project-caption h3 {
+    font: 700 16px var(--display)
+}
+
+.project-caption p,.project-caption>span {
+    font-size: 10px;
+    color: #777
+}
+
+.portfolio-disclaimer {
+    font-size: 10px;
+    color: #888;
+    margin-top: 28px
+}
+
+.studio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    align-items: center;
+    background: #e9e8e4
+}
+
+.studio-image {
+    background: #171717;
+    min-height: 500px;
+    padding: 25px;
+    color: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+.studio-image-inner {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    border: 1px solid #555;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.studio-image-inner>span {
+    font: 800 clamp(48px,6vw,80px)/.9 var(--display);
+    letter-spacing: -.08em
+}
+
+.studio-image-inner em {
+    font-style: normal;
+    color: #777
+}
+
+.studio-image-inner small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #888
+}
+
+.studio-copy h2 {
+    margin: 22px 0 30px
+}
+
+.studio-copy>p:not(.eyebrow) {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 17px;
+    max-width: 430px
+}
+
+.process {
+    background: var(--paper)
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    border-top: 0px solid var(--line)
+}
+
+.process-grid>div {
+    padding: 25px 22px 0 0
+}
+
+.process-grid span {
+    font-size: 10px;
+    color: #888
+}
+
+.process-grid h3 {
+    font: 600 20px var(--display);
+    margin: 22px 0 10px
+}
+
+.process-grid p {
+    font-size: 11px;
+    color: #777;
+    max-width: 190px;
+    line-height: 1.8
+}
+
+.contact {
+    background: #171717;
+    color: #f5f5f2;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 9%;
+    align-items: start
+}
+
+.contact-heading h2 {
+    margin: 25px 0
+}
+
+.contact-heading>p:last-child {
+    font-size: 12px;
+    color: #aaa;
+    max-width: 340px
+}
+
+.contact-panel {
+    background: #222;
+    padding: 30px
+}
+
+.contact-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 27px
+}
+
+.contact-tab {
+    padding: 0 0 13px;
+    margin-right: 20px;
+    border: 0;
+    background: none;
+    color: #999;
+    font-size: 14px;
+    cursor: pointer
+}
+
+.contact-tab.active {
+    color: white;
+    border-bottom: 1px solid white
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 15px
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #bbb
+}
+
+.form-grid input,.form-grid select,.form-grid textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #555;
+    background: transparent;
+    color: white;
+    padding: 11px 0;
+    outline: none;
+    border-radius: 0;
+    font-size: 12px
+}
+
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus {
+    border-color: white
+}
+
+.form-grid input::placeholder,.form-grid textarea::placeholder {
+    color: #777
+}
+
+.form-grid select {
+    color: #bbb
+}
+
+.form-grid select option {
+    background: #222
+}
+
+.form-grid textarea {
+    resize: vertical
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+.form-note {
+    font-size: 9px;
+    color: #888;
+    margin: 22px 0
+}
+
+.submit-btn {
+    background: #f1f1ed;
+    color: #111;
+    border: 0;
+    padding: 15px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 190px;
+    display: flex;
+    justify-content: space-between;
+    gap: 25px
+}
+
+.submit-btn:hover {
+    background: #c9c9c4
+}
+
+.form-status {
+    font-size: 10px;
+    color: #ccc;
+    margin-top: 12px;
+    min-height: 16px
+}
+
+.footer {
+    background: #111;
+    color: #ddd;
+    padding: 40px 6.5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 20px
+}
+
+.footer-brand {
+    font: 800 38px var(--display);
+    letter-spacing: -4px
+}
+
+.footer p,.footer-links,.copyright {
+    font-size: 11px;
+    color: #999
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px
+}
+
+.copyright {
+    text-align: right;
+    letter-spacing: 1px
+}
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns:1fr 1fr;
+        padding-top: 65px
+    }
+
+    .hero-art {
+        height: 390px
+    }
+
+    .hero-bottom {
+        align-items: start;
+        flex-direction: column
+    }
+
+    .round-link {
+        width: 82px;
+        height: 82px
+    }
+
+    .section-wrap {
+        padding: 85px 7%
+    }
+
+    .studio {
+        gap: 6%
+    }
+
+    .studio-image {
+        min-height: 400px
+    }
+
+    .studio-image-inner {
+        min-height: 350px
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 45px
+    }
+
+    .footer {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .copyright {
+        text-align: left
+    }
+}
+
+@media(max-width: 620px) {
+    .announcement {
+        padding:0 5%;
+        font-size: 7px
+    }
+
+    .announcement span:last-child {
+        display: none
+    }
+
+    .site-header {
+        height: 70px;
+        padding: 0 5%
+    }
+
+    .menu-toggle {
+        display: block
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px
+    }
+
+    .main-nav.open {
+        display: flex
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 65px 6% 25px;
+        gap: 35px
+    }
+
+    .hero-copy {
+        padding: 0
+    }
+
+    .hero h1 {
+        font-size: clamp(58px,15vw,85px);
+        margin: 27px 0
+    }
+
+    .hero-art {
+        height: 350px
+    }
+
+    .hero-meta {
+        width: 100%
+    }
+
+    .intro-grid,.studio {
+        grid-template-columns: 1fr;
+        gap: 35px
+    }
+
+    .section-wrap {
+        padding: 75px 6%
+    }
+
+    .intro {
+        padding-top: 90px;
+        padding-bottom: 90px
+    }
+
+    .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 35px
+    }
+
+    .service-row {
+        grid-template-columns: 30px 1fr 25px;
+        gap: 8px;
+        padding: 19px 0
+    }
+
+    .service-desc {
+        grid-column: 2;
+        grid-row: 2
+    }
+
+    .service-arrow {
+        grid-column: 3;
+        grid-row: 1/3
+    }
+
+    .service-title {
+        font-size: 22px
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 32px
+    }
+
+    .project-card:nth-child(3) {
+        grid-column: auto;
+        width: 100%
+    }
+
+    .filters {
+        flex-wrap: wrap;
+        margin-top: -10px
+    }
+
+    .studio-image {
+        min-height: 350px
+    }
+
+    .studio-image-inner {
+        min-height: 300px
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 25px
+    }
+
+    .contact-panel {
+        padding: 22px 17px
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr
+    }
+
+    .full {
+        grid-column: auto
+    }
+
+    .footer {
+        padding: 35px 6%;
+        grid-template-columns: 1fr 1fr
+    }
+
+    .footer-links {
+        flex-wrap: wrap
+    }
+
+    .copyright {
+        grid-column: 1/-1
+    }
+}
+
+.service-page {
+    min-height: 70vh;
+    padding-top: 100px;
+    padding-bottom: 120px
+}
+
+.service-page h1 {
+    font-size: clamp(58px,9vw,120px);
+    margin: 35px 0;
+    max-width: 1000px
+}
+
+.service-lead {
+    font-size: clamp(18px,2.4vw,28px);
+    line-height: 1.5;
+    max-width: 800px;
+    color: #666
+}
+
+.service-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    margin: 90px 0 60px;
+    padding-top: 35px;
+    border-top: 1px solid var(--line)
+}
+
+.service-detail-grid ul {
+    list-style: none;
+    margin-top: 20px
+}
+
+.service-detail-grid li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px
+}
+
+.service-detail-grid>div>p:not(.eyebrow) {
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+    max-width: 430px
+}
+
+.service-cta {
+    margin-top: 25px;
+    display: inline-flex
+}
+
+.service-detail-grid .submit-btn {
+    background: #111;
+    color: white
+}
+
+@media(max-width: 620px) {
+    .service-page {
+        padding-top:70px
+    }
+
+    .service-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin-top: 55px
+    }
+}
+
+/* Dynamic portfolio cards */
+.project-card {
+    min-width: 0
+}
+
+.project-photo {
+    display: block;
+    aspect-ratio: 1.22;
+    background: #d8d7d2;
+    overflow: hidden;
+    position: relative;
+    color: #171717
+}
+
+.project-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s
+}
+
+.project-photo:hover img {
+    transform: scale(1.035)
+}
+
+.project-photo .project-photo-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    font: 700 clamp(25px,4vw,54px)/.95 var(--display);
+    letter-spacing: -.06em
+}
+
+.project-tag {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    color: #777;
+    text-transform: uppercase;
+    margin-top: 7px
+}
+
+.project-caption {
+    gap: 15px
+}
+
+.project-caption>span {
+    white-space: nowrap
+}
+
+.admin-footer-link {
+    font-size: 9px;
+    color: #777;
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+
+/* Gallery page */
+.gallery-page {
+    min-height: 70vh
+}
+
+.gallery-page h1 {
+    margin: 0 0 20px
+}
+
+.gallery-grid {
+    columns: 3 240px;
+    column-gap: 16px;
+    margin-top: 45px
+}
+
+.gallery-grid button {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    margin-bottom: 16px;
+    background: none;
+    cursor: zoom-in;
+    break-inside: avoid
+}
+
+.gallery-grid img {
+    display: block;
+    width: 100%
+}
+
+#viewer {
+    margin: auto;
+    border: 0;
+    padding: 18px;
+    background: #111;
+    color: #eee;
+    max-width: 94vw;
+    max-height: 94vh
+}
+
+#viewer::backdrop {
+    background: rgba(0,0,0,.85)
+}
+
+#viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: 75vh;
+    margin: 12px auto
+}
+
+#viewer button {
+    background: none;
+    border: 0;
+    color: #eee;
+    cursor: pointer
+}
+
+/* Topographic (geological map) background */
+:root {
+    --topo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cpath%20d%3D%27M189%20520L185%20523L180%20529L179%20531L177%20540L176%20549L176%20557L177%20566L178%20574L180%20579L181%20583L188%20591L189%20592L197%20597L206%20599L214%20599L223%20599L231%20598L240%20597L249%20594L255%20591L257%20590L266%20583L266%20583L270%20574L271%20566L270%20557L266%20549L266%20549L258%20540L257%20539L249%20532L247%20531L240%20528L231%20524L228%20523L223%20521L214%20519L206%20518L197%20518L189%20520M148%200L147%209L146%2016L146%2017L143%2026L140%2034L137%2039L135%2043L130%2051L129%2054L127%2060L128%2069L129%2069L129%2069L137%2063L139%2060L146%2053L147%2051L154%2043L155%2043L163%2037L167%2034L171%2032L180%2029L189%2026L190%2026L197%2024L206%2022L214%2020L223%2018L229%2017L231%2017L240%2015L249%2013L257%2011L263%209L266%208L274%203L279%200M279%20600L283%20597L287%20591L291%20584L292%20583L294%20574L294%20566L292%20557L291%20555L289%20549L284%20540L283%20538L278%20531L274%20527L269%20523L266%20520L258%20514L257%20514L249%20508L243%20506L240%20504L231%20499L227%20497L223%20495L214%20491L211%20489L206%20486L197%20480L196%20480L189%20475L184%20471L180%20468L172%20463L171%20462L163%20457L159%20454L154%20452L146%20448L137%20446L129%20446L120%20452L118%20454L117%20463L118%20471L120%20479L120%20480L124%20489L128%20497L129%20498L133%20506L137%20514L137%20515L140%20523L143%20531L145%20540L146%20541L147%20549L148%20557L149%20566L149%20574L149%20583L149%20591L148%20600M119%200L115%209L111%2016L111%2017L106%2026L103%2031L101%2034L96%2043L94%2046L92%2051L88%2060L86%2064L84%2069L81%2077L78%2086L77%2089L76%2094L74%20103L73%20111L73%20120L76%20129L77%20130L86%20133L94%20133L103%20130L108%20129L111%20128L120%20124L128%20120L129%20119L137%20114L140%20111L146%20107L149%20103L154%2097L157%2094L163%2086L163%2086L168%2077L171%2073L174%2069L180%2061L181%2060L189%2053L190%2051L197%2046L203%2043L206%2041L214%2038L223%2035L224%2034L231%2032L240%2030L249%2028L257%2026L260%2026L266%2024L274%2022L283%2018L286%2017L291%2014L298%209L300%207L305%200M305%20600L309%20592L309%20591L311%20583L312%20574L311%20566L310%20557L309%20553L307%20549L304%20540L300%20532L300%20531L294%20523L291%20520L287%20514L283%20510L278%20506L274%20503L267%20497L266%20496L257%20491L254%20489L249%20485L241%20480L240%20479L231%20473L229%20471L223%20467L218%20463L214%20460L208%20454L206%20452L198%20446L197%20445L189%20438L188%20437L180%20431L176%20429L171%20426L163%20421L161%20420L154%20416L146%20412L144%20411L137%20409L129%20405L121%20403L120%20402L111%20400L103%20399L94%20400L90%20403L86%20406L82%20411L79%20420L78%20429L78%20437L79%20446L80%20454L83%20463L85%20471L86%20472L89%20480L93%20489L94%20491L97%20497L102%20506L103%20507L107%20514L111%20522L112%20523L116%20531L120%20540L120%20541L122%20549L124%20557L125%20566L125%20574L124%20583L122%20591L120%20597L119%20600M95%200L94%201L91%209L87%2017L86%2019L83%2026L78%2034L77%2036L74%2043L70%2051L69%2054L66%2060L62%2069L60%2072L58%2077L54%2086L51%2090L49%2094L45%20103L43%20107L40%20111L36%20120L34%20123L32%20129L29%20137L26%20146L26%20149L25%20154L25%20163L26%20171L26%20172L28%20180L31%20189L34%20195L36%20197L43%20205L44%20206L51%20210L60%20209L66%20206L69%20204L75%20197L77%20195L83%20189L86%20185L90%20180L94%20176L99%20171L103%20168L109%20163L111%20161L120%20155L122%20154L129%20150L136%20146L137%20145L146%20140L150%20137L154%20134L160%20129L163%20125L167%20120L171%20114L173%20111L177%20103L180%2098L182%2094L187%2086L189%2083L192%2077L197%2071L199%2069L206%2062L208%2060L214%2056L222%2051L223%2051L231%2048L240%2045L249%2043L249%2043L257%2041L266%2040L274%2038L283%2036L289%2034L291%2034L300%2030L307%2026L309%2025L317%2017L317%2016L322%209L325%200M325%20600L326%20597L327%20591L328%20583L328%20574L327%20566L326%20557L326%20557L324%20549L321%20540L318%20531L317%20530L314%20523L309%20514L309%20513L304%20506L300%20501L297%20497L291%20491L289%20489L283%20482L280%20480L274%20474L271%20471L266%20467L261%20463L257%20459L252%20454L249%20451L243%20446L240%20443L234%20437L231%20434L225%20429L223%20427L214%20420L214%20420L206%20414L201%20411L197%20409L189%20405L185%20403L180%20400L171%20396L168%20394L163%20392L154%20387L151%20386L146%20382L137%20377L137%20377L129%20372L124%20369L120%20365L113%20360L111%20359L103%20352L102%20351L94%20346L89%20343L86%20341L77%20339L69%20341L66%20343L60%20349L59%20351L54%20360L51%20368L51%20369L50%20377L48%20386L48%20394L48%20403L49%20411L49%20420L51%20429L51%20433L52%20437L54%20446L56%20454L59%20463L60%20466L62%20471L65%20480L69%20488L69%20489L73%20497L77%20506L77%20506L82%20514L86%20521L87%20523L91%20531L94%20538L95%20540L98%20549L100%20557L101%20566L101%20574L100%20583L98%20591L95%20600M231%20188L231%20189L230%20197L231%20199L240%20201L248%20197L249%20196L249%20189L249%20188L240%20185L231%20188M71%200L69%207L68%209L65%2017L61%2026L60%2028L57%2034L53%2043L51%2047L49%2051L45%2060L43%2064L40%2069L35%2077L34%2079L30%2086L26%2092L24%2094L19%20103L17%20106L14%20111L9%20120L9%20121L5%20129L3%20137L1%20146L1%20154L1%20163L2%20171L3%20180L5%20189L8%20197L9%20200L11%20206L14%20214L17%20222L17%20223L21%20231L25%20240L26%20243L28%20249L31%20257L33%20266L34%20272L35%20274L35%20283L35%20291L34%20299L34%20300L33%20309L31%20317L30%20326L28%20334L26%20343L26%20346L25%20351L24%20360L23%20369L23%20377L23%20386L23%20394L24%20403L25%20411L26%20413L27%20420L29%20429L30%20437L33%20446L34%20452L35%20454L37%20463L40%20471L43%20480L43%20480L46%20489L49%20497L51%20502L53%20506L57%20514L60%20521L61%20523L65%20531L69%20540L69%20540L72%20549L74%20557L76%20566L76%20574L75%20583L74%20591L71%20600M343%20600L344%20591L344%20583L343%20574L343%20570L342%20566L341%20557L340%20549L338%20540L335%20531L334%20528L333%20523L330%20514L327%20506L326%20503L323%20497L319%20489L317%20484L315%20480L310%20471L309%20468L306%20463L301%20454L300%20453L296%20446L291%20437L291%20437L287%20429L283%20422L281%20420L275%20411L274%20411L266%20403L266%20402L257%20396L254%20394L249%20392L240%20388L234%20386L231%20385L223%20382L214%20380L206%20378L204%20377L197%20375L189%20372L181%20369L180%20368L171%20364L165%20360L163%20359L154%20352L153%20351L146%20344L145%20343L138%20334L137%20332L133%20326L129%20317L129%20316L125%20309L122%20300L120%20295L119%20291L116%20283L113%20274L111%20270L110%20266L108%20257L107%20249L107%20240L107%20231L109%20223L111%20214L111%20214L116%20206L120%20199L122%20197L129%20190L131%20189L137%20185L146%20181L154%20181L163%20184L167%20189L171%20196L172%20197L175%20206L179%20214L180%20216L184%20223L189%20229L191%20231L197%20236L205%20240L206%20240L214%20242L223%20243L231%20242L240%20240L241%20240L249%20238L257%20234L261%20231L266%20229L274%20223L274%20223L283%20215L283%20214L290%20206L291%20204L295%20197L298%20189L298%20180L296%20171L291%20164L291%20163L283%20156L280%20154L274%20152L266%20149L257%20147L251%20146L249%20145L240%20144L231%20143L223%20141L214%20139L212%20137L206%20132L204%20129L202%20120L202%20111L203%20103L206%2096L206%2094L211%2086L214%2081L218%2077L223%2072L228%2069L231%2066L240%2062L247%2060L249%2059L257%2058L266%2056L274%2055L283%2054L291%2053L300%2052L301%2051L309%2049L317%2046L321%2043L326%2039L330%2034L334%2029L336%2026L339%2017L342%209L343%202L343%200M45%200L43%209L43%2010L41%2017L38%2026L34%2034L34%2035L30%2043L26%2051L26%2052L21%2060L17%2066L15%2069L9%2077L9%2078L2%2086L0%2089M600%2089L596%2094L591%20102L591%20103L586%20111L583%20120L583%20121L581%20129L580%20137L580%20146L580%20154L581%20163L583%20171L583%20173L584%20180L587%20189L589%20197L591%20205L592%20206L594%20214L597%20223L600%20231L600%20232M0%20232L2%20240L5%20249L7%20257L8%20266L9%20269L9%20274L10%20283L10%20291L10%20300L9%20309L9%20311L8%20317L7%20326L6%20334L4%20343L3%20351L3%20360L2%20369L2%20377L2%20386L3%20394L3%20403L4%20411L6%20420L7%20429L9%20436L9%20437L11%20446L12%20454L15%20463L17%20471L17%20473L19%20480L21%20489L24%20497L26%20503L26%20506L29%20514L32%20523L34%20528L35%20531L39%20540L42%20549L43%20553L44%20557L46%20566L47%20574L47%20583L47%20591L45%20600M361%20600L361%20591L360%20583L360%20583L359%20574L358%20566L357%20557L356%20549L354%20540L353%20531L351%20524L351%20523L350%20514L348%20506L347%20497L346%20489L344%20480L343%20471L343%20470L342%20463L340%20454L338%20446L336%20437L334%20434L332%20429L328%20420L326%20416L323%20411L317%20403L317%20403L310%20394L309%20392L302%20386L300%20384L293%20377L291%20376L283%20370L281%20369L274%20364L267%20360L266%20359L257%20355L249%20352L248%20351L240%20348L231%20345L224%20343L223%20342L214%20339L206%20335L205%20334L197%20328L194%20326L189%20317L188%20317L187%20309L188%20300L189%20299L194%20291L197%20289L206%20284L208%20283L214%20280L223%20276L227%20274L231%20273L240%20268L245%20266L249%20264L257%20259L261%20257L266%20254L274%20249L274%20249L283%20243L286%20240L291%20236L297%20231L300%20229L307%20223L309%20221L316%20214L317%20213L323%20206L326%20202L329%20197L334%20189L334%20186L336%20180L337%20171L336%20163L334%20157L334%20154L330%20146L326%20139L324%20137L317%20130L316%20129L309%20124L300%20121L296%20120L291%20119L283%20118L274%20117L266%20116L257%20114L251%20111L249%20110L243%20103L244%2094L249%2088L252%2086L257%2084L266%2082L274%2081L283%2081L291%2082L300%2083L309%2083L317%2082L326%2079L328%2077L334%2073L339%2069L343%2064L345%2060L350%2051L351%2049L354%2043L356%2034L358%2026L360%2017L360%2013L360%209L361%200M11%200L10%209L9%2017L9%2018L6%2026L2%2034L0%2038M600%2038L597%2043L591%2050L590%2051L583%2060L583%2060L576%2069L574%2070L569%2077L566%2082L563%2086L559%2094L557%20102L557%20103L555%20111L555%20120L555%20129L556%20137L557%20146L557%20146L559%20154L561%20163L563%20171L566%20179L566%20180L569%20189L571%20197L574%20206L574%20206L577%20214L580%20223L582%20231L583%20234L584%20240L586%20249L588%20257L589%20266L590%20274L591%20283L591%20291L590%20300L589%20309L588%20317L587%20326L586%20334L585%20343L584%20351L583%20360L583%20364L582%20369L582%20377L582%20386L582%20394L582%20403L582%20411L583%20420L583%20420L584%20429L585%20437L586%20446L587%20454L588%20463L589%20471L591%20480L591%20486L592%20489L593%20497L595%20506L596%20514L598%20523L600%20531L600%20534M0%20534L1%20540L4%20549L6%20557L8%20566L9%20569L10%20574L11%20583L12%20591L11%20600M379%20600L379%20591L378%20583L377%20579L377%20574L376%20566L374%20557L373%20549L372%20540L372%20531L371%20523L371%20514L371%20506L371%20497L371%20489L372%20480L372%20471L373%20463L373%20454L372%20446L370%20437L369%20433L367%20429L363%20420L360%20415L358%20411L352%20403L351%20402L345%20394L343%20391L338%20386L334%20382L330%20377L326%20373L321%20369L317%20365L312%20360L309%20357L302%20351L300%20350L292%20343L291%20343L283%20336L281%20334L274%20328L272%20326L266%20319L265%20317L261%20309L261%20300L264%20291L266%20289L270%20283L274%20278L278%20274L283%20270L288%20266L291%20263L298%20257L300%20256L309%20250L310%20249L317%20244L323%20240L326%20238L334%20233L337%20231L343%20228L351%20224L355%20223L360%20220L369%20217L377%20215L379%20214L386%20211L394%20207L397%20206L403%20199L404%20197L406%20189L405%20180L403%20176L401%20171L396%20163L394%20161L390%20154L386%20146L385%20146L381%20137L377%20129L377%20128L375%20120L373%20111L372%20103L372%2094L372%2086L373%2077L375%2069L376%2060L377%2053L377%2051L378%2043L379%2034L380%2026L380%2017L380%209L379%200M552%200L549%209L549%2010L545%2017L540%2025L540%2026L534%2034L531%2039L529%2043L525%2051L523%2057L522%2060L519%2069L517%2077L515%2086L515%2094L515%20103L515%20111L516%20120L519%20129L522%20137L523%20139L526%20146L530%20154L531%20157L534%20163L539%20171L540%20173L543%20180L548%20189L549%20190L551%20197L555%20206L557%20211L558%20214L561%20223L564%20231L566%20237L566%20240L568%20249L570%20257L571%20266L572%20274L572%20283L572%20291L571%20300L570%20309L569%20317L568%20326L567%20334L566%20341L565%20343L564%20351L562%20360L561%20369L560%20377L559%20386L558%20394L557%20399L557%20403L556%20411L555%20420L554%20429L553%20437L553%20446L553%20454L552%20463L552%20471L552%20480L552%20489L553%20497L553%20506L553%20514L554%20523L554%20531L555%20540L556%20549L556%20557L556%20566L556%20574L556%20583L555%20591L552%20600M401%20600L400%20591L399%20583L398%20574L397%20566L395%20557L395%20549L394%20545L394%20540L394%20531L394%20523L394%20520L395%20514L396%20506L398%20497L400%20489L402%20480L403%20474L403%20471L405%20463L406%20454L406%20446L405%20437L403%20431L402%20429L398%20420L394%20413L393%20411L387%20403L386%20401L380%20394L377%20392L372%20386L369%20382L364%20377L360%20373L355%20369L351%20365L347%20360L343%20356L338%20351L334%20347L330%20343L326%20338L322%20334L317%20329L315%20326L309%20317L309%20317L305%20309L304%20300L306%20291L309%20287L311%20283L317%20276L319%20274L326%20270L332%20266L334%20264L343%20261L351%20258L354%20257L360%20256L369%20254L377%20253L386%20252L394%20251L403%20250L407%20249L411%20247L420%20244L427%20240L429%20239L437%20232L438%20231L445%20223L446%20222L451%20214L454%20206L455%20206L457%20197L459%20189L459%20180L458%20171L456%20163L454%20160L451%20154L446%20148L444%20146L437%20139L436%20137L429%20130L427%20129L420%20120L420%20120L415%20111L411%20105L410%20103L408%2094L406%2086L405%2077L404%2069L404%2060L404%2051L404%2043L404%2034L404%2026L403%2017L403%2015L402%209L401%200M477%200L472%209L471%209L465%2017L463%2020L454%2021L452%2017L446%209L446%209L442%200M442%20600L439%20591L437%20587L436%20583L433%20574L431%20566L429%20557L429%20552L428%20549L428%20540L429%20531L429%20531L430%20523L433%20514L436%20506L437%20504L441%20497L446%20490L447%20489L454%20481L455%20480L463%20474L470%20471L471%20471L473%20471L480%20475L483%20480L488%20489L489%20489L492%20497L494%20506L496%20514L497%20522L497%20523L498%20531L498%20540L497%20549L497%20549L496%20557L493%20566L490%20574L489%20579L487%20583L482%20591L480%20596L477%20600M506%20202L514%20202L521%20206L523%20206L531%20214L531%20215L536%20223L540%20229L541%20231L544%20240L547%20249L549%20255L549%20257L550%20266L551%20274L551%20283L551%20291L550%20300L549%20309L549%20312L548%20317L546%20326L544%20334L542%20343L540%20349L539%20351L536%20360L533%20369L531%20374L530%20377L526%20386L523%20392L521%20394L516%20403L514%20405L509%20411L506%20416L501%20420L497%20424L490%20429L489%20430L480%20433L471%20431L469%20429L463%20425L458%20420L454%20418L448%20411L446%20410L437%20403L437%20403L429%20396L427%20394L420%20389L417%20386L411%20382L406%20377L403%20374L396%20369L394%20367L387%20360L386%20359L379%20351L377%20350L371%20343L369%20339L365%20334L360%20326L360%20326L357%20317L357%20309L360%20301L361%20300L369%20295L375%20291L377%20291L386%20288L394%20286L403%20283L404%20283L411%20281L420%20278L427%20274L429%20274L437%20269L442%20266L446%20263L454%20257L454%20257L463%20249L463%20248L470%20240L471%20238L477%20231L480%20227L484%20223L489%20216L490%20214L497%20207L500%20206L506%20202M497%20272L506%20271L510%20274L514%20279L515%20283L517%20291L517%20300L515%20309L514%20313L513%20317L509%20326L506%20333L505%20334L497%20343L497%20343L489%20349L481%20351L480%20352L471%20352L466%20351L463%20351L454%20347L447%20343L446%20341L441%20334L440%20326L444%20317L446%20315L451%20309L454%20306L460%20300L463%20298L470%20291L471%20290L480%20283L481%20283L489%20277L494%20274L497%20272%27%20fill%3D%27none%27%20stroke%3D%27%236f685c%27%20stroke-width%3D%271.76%27%20stroke-opacity%3D%270.22%27/%3E%3C/svg%3E");
+    --topo-dark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%3E%3Cpath%20d%3D%27M189%20520L185%20523L180%20529L179%20531L177%20540L176%20549L176%20557L177%20566L178%20574L180%20579L181%20583L188%20591L189%20592L197%20597L206%20599L214%20599L223%20599L231%20598L240%20597L249%20594L255%20591L257%20590L266%20583L266%20583L270%20574L271%20566L270%20557L266%20549L266%20549L258%20540L257%20539L249%20532L247%20531L240%20528L231%20524L228%20523L223%20521L214%20519L206%20518L197%20518L189%20520M148%200L147%209L146%2016L146%2017L143%2026L140%2034L137%2039L135%2043L130%2051L129%2054L127%2060L128%2069L129%2069L129%2069L137%2063L139%2060L146%2053L147%2051L154%2043L155%2043L163%2037L167%2034L171%2032L180%2029L189%2026L190%2026L197%2024L206%2022L214%2020L223%2018L229%2017L231%2017L240%2015L249%2013L257%2011L263%209L266%208L274%203L279%200M279%20600L283%20597L287%20591L291%20584L292%20583L294%20574L294%20566L292%20557L291%20555L289%20549L284%20540L283%20538L278%20531L274%20527L269%20523L266%20520L258%20514L257%20514L249%20508L243%20506L240%20504L231%20499L227%20497L223%20495L214%20491L211%20489L206%20486L197%20480L196%20480L189%20475L184%20471L180%20468L172%20463L171%20462L163%20457L159%20454L154%20452L146%20448L137%20446L129%20446L120%20452L118%20454L117%20463L118%20471L120%20479L120%20480L124%20489L128%20497L129%20498L133%20506L137%20514L137%20515L140%20523L143%20531L145%20540L146%20541L147%20549L148%20557L149%20566L149%20574L149%20583L149%20591L148%20600M119%200L115%209L111%2016L111%2017L106%2026L103%2031L101%2034L96%2043L94%2046L92%2051L88%2060L86%2064L84%2069L81%2077L78%2086L77%2089L76%2094L74%20103L73%20111L73%20120L76%20129L77%20130L86%20133L94%20133L103%20130L108%20129L111%20128L120%20124L128%20120L129%20119L137%20114L140%20111L146%20107L149%20103L154%2097L157%2094L163%2086L163%2086L168%2077L171%2073L174%2069L180%2061L181%2060L189%2053L190%2051L197%2046L203%2043L206%2041L214%2038L223%2035L224%2034L231%2032L240%2030L249%2028L257%2026L260%2026L266%2024L274%2022L283%2018L286%2017L291%2014L298%209L300%207L305%200M305%20600L309%20592L309%20591L311%20583L312%20574L311%20566L310%20557L309%20553L307%20549L304%20540L300%20532L300%20531L294%20523L291%20520L287%20514L283%20510L278%20506L274%20503L267%20497L266%20496L257%20491L254%20489L249%20485L241%20480L240%20479L231%20473L229%20471L223%20467L218%20463L214%20460L208%20454L206%20452L198%20446L197%20445L189%20438L188%20437L180%20431L176%20429L171%20426L163%20421L161%20420L154%20416L146%20412L144%20411L137%20409L129%20405L121%20403L120%20402L111%20400L103%20399L94%20400L90%20403L86%20406L82%20411L79%20420L78%20429L78%20437L79%20446L80%20454L83%20463L85%20471L86%20472L89%20480L93%20489L94%20491L97%20497L102%20506L103%20507L107%20514L111%20522L112%20523L116%20531L120%20540L120%20541L122%20549L124%20557L125%20566L125%20574L124%20583L122%20591L120%20597L119%20600M95%200L94%201L91%209L87%2017L86%2019L83%2026L78%2034L77%2036L74%2043L70%2051L69%2054L66%2060L62%2069L60%2072L58%2077L54%2086L51%2090L49%2094L45%20103L43%20107L40%20111L36%20120L34%20123L32%20129L29%20137L26%20146L26%20149L25%20154L25%20163L26%20171L26%20172L28%20180L31%20189L34%20195L36%20197L43%20205L44%20206L51%20210L60%20209L66%20206L69%20204L75%20197L77%20195L83%20189L86%20185L90%20180L94%20176L99%20171L103%20168L109%20163L111%20161L120%20155L122%20154L129%20150L136%20146L137%20145L146%20140L150%20137L154%20134L160%20129L163%20125L167%20120L171%20114L173%20111L177%20103L180%2098L182%2094L187%2086L189%2083L192%2077L197%2071L199%2069L206%2062L208%2060L214%2056L222%2051L223%2051L231%2048L240%2045L249%2043L249%2043L257%2041L266%2040L274%2038L283%2036L289%2034L291%2034L300%2030L307%2026L309%2025L317%2017L317%2016L322%209L325%200M325%20600L326%20597L327%20591L328%20583L328%20574L327%20566L326%20557L326%20557L324%20549L321%20540L318%20531L317%20530L314%20523L309%20514L309%20513L304%20506L300%20501L297%20497L291%20491L289%20489L283%20482L280%20480L274%20474L271%20471L266%20467L261%20463L257%20459L252%20454L249%20451L243%20446L240%20443L234%20437L231%20434L225%20429L223%20427L214%20420L214%20420L206%20414L201%20411L197%20409L189%20405L185%20403L180%20400L171%20396L168%20394L163%20392L154%20387L151%20386L146%20382L137%20377L137%20377L129%20372L124%20369L120%20365L113%20360L111%20359L103%20352L102%20351L94%20346L89%20343L86%20341L77%20339L69%20341L66%20343L60%20349L59%20351L54%20360L51%20368L51%20369L50%20377L48%20386L48%20394L48%20403L49%20411L49%20420L51%20429L51%20433L52%20437L54%20446L56%20454L59%20463L60%20466L62%20471L65%20480L69%20488L69%20489L73%20497L77%20506L77%20506L82%20514L86%20521L87%20523L91%20531L94%20538L95%20540L98%20549L100%20557L101%20566L101%20574L100%20583L98%20591L95%20600M231%20188L231%20189L230%20197L231%20199L240%20201L248%20197L249%20196L249%20189L249%20188L240%20185L231%20188M71%200L69%207L68%209L65%2017L61%2026L60%2028L57%2034L53%2043L51%2047L49%2051L45%2060L43%2064L40%2069L35%2077L34%2079L30%2086L26%2092L24%2094L19%20103L17%20106L14%20111L9%20120L9%20121L5%20129L3%20137L1%20146L1%20154L1%20163L2%20171L3%20180L5%20189L8%20197L9%20200L11%20206L14%20214L17%20222L17%20223L21%20231L25%20240L26%20243L28%20249L31%20257L33%20266L34%20272L35%20274L35%20283L35%20291L34%20299L34%20300L33%20309L31%20317L30%20326L28%20334L26%20343L26%20346L25%20351L24%20360L23%20369L23%20377L23%20386L23%20394L24%20403L25%20411L26%20413L27%20420L29%20429L30%20437L33%20446L34%20452L35%20454L37%20463L40%20471L43%20480L43%20480L46%20489L49%20497L51%20502L53%20506L57%20514L60%20521L61%20523L65%20531L69%20540L69%20540L72%20549L74%20557L76%20566L76%20574L75%20583L74%20591L71%20600M343%20600L344%20591L344%20583L343%20574L343%20570L342%20566L341%20557L340%20549L338%20540L335%20531L334%20528L333%20523L330%20514L327%20506L326%20503L323%20497L319%20489L317%20484L315%20480L310%20471L309%20468L306%20463L301%20454L300%20453L296%20446L291%20437L291%20437L287%20429L283%20422L281%20420L275%20411L274%20411L266%20403L266%20402L257%20396L254%20394L249%20392L240%20388L234%20386L231%20385L223%20382L214%20380L206%20378L204%20377L197%20375L189%20372L181%20369L180%20368L171%20364L165%20360L163%20359L154%20352L153%20351L146%20344L145%20343L138%20334L137%20332L133%20326L129%20317L129%20316L125%20309L122%20300L120%20295L119%20291L116%20283L113%20274L111%20270L110%20266L108%20257L107%20249L107%20240L107%20231L109%20223L111%20214L111%20214L116%20206L120%20199L122%20197L129%20190L131%20189L137%20185L146%20181L154%20181L163%20184L167%20189L171%20196L172%20197L175%20206L179%20214L180%20216L184%20223L189%20229L191%20231L197%20236L205%20240L206%20240L214%20242L223%20243L231%20242L240%20240L241%20240L249%20238L257%20234L261%20231L266%20229L274%20223L274%20223L283%20215L283%20214L290%20206L291%20204L295%20197L298%20189L298%20180L296%20171L291%20164L291%20163L283%20156L280%20154L274%20152L266%20149L257%20147L251%20146L249%20145L240%20144L231%20143L223%20141L214%20139L212%20137L206%20132L204%20129L202%20120L202%20111L203%20103L206%2096L206%2094L211%2086L214%2081L218%2077L223%2072L228%2069L231%2066L240%2062L247%2060L249%2059L257%2058L266%2056L274%2055L283%2054L291%2053L300%2052L301%2051L309%2049L317%2046L321%2043L326%2039L330%2034L334%2029L336%2026L339%2017L342%209L343%202L343%200M45%200L43%209L43%2010L41%2017L38%2026L34%2034L34%2035L30%2043L26%2051L26%2052L21%2060L17%2066L15%2069L9%2077L9%2078L2%2086L0%2089M600%2089L596%2094L591%20102L591%20103L586%20111L583%20120L583%20121L581%20129L580%20137L580%20146L580%20154L581%20163L583%20171L583%20173L584%20180L587%20189L589%20197L591%20205L592%20206L594%20214L597%20223L600%20231L600%20232M0%20232L2%20240L5%20249L7%20257L8%20266L9%20269L9%20274L10%20283L10%20291L10%20300L9%20309L9%20311L8%20317L7%20326L6%20334L4%20343L3%20351L3%20360L2%20369L2%20377L2%20386L3%20394L3%20403L4%20411L6%20420L7%20429L9%20436L9%20437L11%20446L12%20454L15%20463L17%20471L17%20473L19%20480L21%20489L24%20497L26%20503L26%20506L29%20514L32%20523L34%20528L35%20531L39%20540L42%20549L43%20553L44%20557L46%20566L47%20574L47%20583L47%20591L45%20600M361%20600L361%20591L360%20583L360%20583L359%20574L358%20566L357%20557L356%20549L354%20540L353%20531L351%20524L351%20523L350%20514L348%20506L347%20497L346%20489L344%20480L343%20471L343%20470L342%20463L340%20454L338%20446L336%20437L334%20434L332%20429L328%20420L326%20416L323%20411L317%20403L317%20403L310%20394L309%20392L302%20386L300%20384L293%20377L291%20376L283%20370L281%20369L274%20364L267%20360L266%20359L257%20355L249%20352L248%20351L240%20348L231%20345L224%20343L223%20342L214%20339L206%20335L205%20334L197%20328L194%20326L189%20317L188%20317L187%20309L188%20300L189%20299L194%20291L197%20289L206%20284L208%20283L214%20280L223%20276L227%20274L231%20273L240%20268L245%20266L249%20264L257%20259L261%20257L266%20254L274%20249L274%20249L283%20243L286%20240L291%20236L297%20231L300%20229L307%20223L309%20221L316%20214L317%20213L323%20206L326%20202L329%20197L334%20189L334%20186L336%20180L337%20171L336%20163L334%20157L334%20154L330%20146L326%20139L324%20137L317%20130L316%20129L309%20124L300%20121L296%20120L291%20119L283%20118L274%20117L266%20116L257%20114L251%20111L249%20110L243%20103L244%2094L249%2088L252%2086L257%2084L266%2082L274%2081L283%2081L291%2082L300%2083L309%2083L317%2082L326%2079L328%2077L334%2073L339%2069L343%2064L345%2060L350%2051L351%2049L354%2043L356%2034L358%2026L360%2017L360%2013L360%209L361%200M11%200L10%209L9%2017L9%2018L6%2026L2%2034L0%2038M600%2038L597%2043L591%2050L590%2051L583%2060L583%2060L576%2069L574%2070L569%2077L566%2082L563%2086L559%2094L557%20102L557%20103L555%20111L555%20120L555%20129L556%20137L557%20146L557%20146L559%20154L561%20163L563%20171L566%20179L566%20180L569%20189L571%20197L574%20206L574%20206L577%20214L580%20223L582%20231L583%20234L584%20240L586%20249L588%20257L589%20266L590%20274L591%20283L591%20291L590%20300L589%20309L588%20317L587%20326L586%20334L585%20343L584%20351L583%20360L583%20364L582%20369L582%20377L582%20386L582%20394L582%20403L582%20411L583%20420L583%20420L584%20429L585%20437L586%20446L587%20454L588%20463L589%20471L591%20480L591%20486L592%20489L593%20497L595%20506L596%20514L598%20523L600%20531L600%20534M0%20534L1%20540L4%20549L6%20557L8%20566L9%20569L10%20574L11%20583L12%20591L11%20600M379%20600L379%20591L378%20583L377%20579L377%20574L376%20566L374%20557L373%20549L372%20540L372%20531L371%20523L371%20514L371%20506L371%20497L371%20489L372%20480L372%20471L373%20463L373%20454L372%20446L370%20437L369%20433L367%20429L363%20420L360%20415L358%20411L352%20403L351%20402L345%20394L343%20391L338%20386L334%20382L330%20377L326%20373L321%20369L317%20365L312%20360L309%20357L302%20351L300%20350L292%20343L291%20343L283%20336L281%20334L274%20328L272%20326L266%20319L265%20317L261%20309L261%20300L264%20291L266%20289L270%20283L274%20278L278%20274L283%20270L288%20266L291%20263L298%20257L300%20256L309%20250L310%20249L317%20244L323%20240L326%20238L334%20233L337%20231L343%20228L351%20224L355%20223L360%20220L369%20217L377%20215L379%20214L386%20211L394%20207L397%20206L403%20199L404%20197L406%20189L405%20180L403%20176L401%20171L396%20163L394%20161L390%20154L386%20146L385%20146L381%20137L377%20129L377%20128L375%20120L373%20111L372%20103L372%2094L372%2086L373%2077L375%2069L376%2060L377%2053L377%2051L378%2043L379%2034L380%2026L380%2017L380%209L379%200M552%200L549%209L549%2010L545%2017L540%2025L540%2026L534%2034L531%2039L529%2043L525%2051L523%2057L522%2060L519%2069L517%2077L515%2086L515%2094L515%20103L515%20111L516%20120L519%20129L522%20137L523%20139L526%20146L530%20154L531%20157L534%20163L539%20171L540%20173L543%20180L548%20189L549%20190L551%20197L555%20206L557%20211L558%20214L561%20223L564%20231L566%20237L566%20240L568%20249L570%20257L571%20266L572%20274L572%20283L572%20291L571%20300L570%20309L569%20317L568%20326L567%20334L566%20341L565%20343L564%20351L562%20360L561%20369L560%20377L559%20386L558%20394L557%20399L557%20403L556%20411L555%20420L554%20429L553%20437L553%20446L553%20454L552%20463L552%20471L552%20480L552%20489L553%20497L553%20506L553%20514L554%20523L554%20531L555%20540L556%20549L556%20557L556%20566L556%20574L556%20583L555%20591L552%20600M401%20600L400%20591L399%20583L398%20574L397%20566L395%20557L395%20549L394%20545L394%20540L394%20531L394%20523L394%20520L395%20514L396%20506L398%20497L400%20489L402%20480L403%20474L403%20471L405%20463L406%20454L406%20446L405%20437L403%20431L402%20429L398%20420L394%20413L393%20411L387%20403L386%20401L380%20394L377%20392L372%20386L369%20382L364%20377L360%20373L355%20369L351%20365L347%20360L343%20356L338%20351L334%20347L330%20343L326%20338L322%20334L317%20329L315%20326L309%20317L309%20317L305%20309L304%20300L306%20291L309%20287L311%20283L317%20276L319%20274L326%20270L332%20266L334%20264L343%20261L351%20258L354%20257L360%20256L369%20254L377%20253L386%20252L394%20251L403%20250L407%20249L411%20247L420%20244L427%20240L429%20239L437%20232L438%20231L445%20223L446%20222L451%20214L454%20206L455%20206L457%20197L459%20189L459%20180L458%20171L456%20163L454%20160L451%20154L446%20148L444%20146L437%20139L436%20137L429%20130L427%20129L420%20120L420%20120L415%20111L411%20105L410%20103L408%2094L406%2086L405%2077L404%2069L404%2060L404%2051L404%2043L404%2034L404%2026L403%2017L403%2015L402%209L401%200M477%200L472%209L471%209L465%2017L463%2020L454%2021L452%2017L446%209L446%209L442%200M442%20600L439%20591L437%20587L436%20583L433%20574L431%20566L429%20557L429%20552L428%20549L428%20540L429%20531L429%20531L430%20523L433%20514L436%20506L437%20504L441%20497L446%20490L447%20489L454%20481L455%20480L463%20474L470%20471L471%20471L473%20471L480%20475L483%20480L488%20489L489%20489L492%20497L494%20506L496%20514L497%20522L497%20523L498%20531L498%20540L497%20549L497%20549L496%20557L493%20566L490%20574L489%20579L487%20583L482%20591L480%20596L477%20600M506%20202L514%20202L521%20206L523%20206L531%20214L531%20215L536%20223L540%20229L541%20231L544%20240L547%20249L549%20255L549%20257L550%20266L551%20274L551%20283L551%20291L550%20300L549%20309L549%20312L548%20317L546%20326L544%20334L542%20343L540%20349L539%20351L536%20360L533%20369L531%20374L530%20377L526%20386L523%20392L521%20394L516%20403L514%20405L509%20411L506%20416L501%20420L497%20424L490%20429L489%20430L480%20433L471%20431L469%20429L463%20425L458%20420L454%20418L448%20411L446%20410L437%20403L437%20403L429%20396L427%20394L420%20389L417%20386L411%20382L406%20377L403%20374L396%20369L394%20367L387%20360L386%20359L379%20351L377%20350L371%20343L369%20339L365%20334L360%20326L360%20326L357%20317L357%20309L360%20301L361%20300L369%20295L375%20291L377%20291L386%20288L394%20286L403%20283L404%20283L411%20281L420%20278L427%20274L429%20274L437%20269L442%20266L446%20263L454%20257L454%20257L463%20249L463%20248L470%20240L471%20238L477%20231L480%20227L484%20223L489%20216L490%20214L497%20207L500%20206L506%20202M497%20272L506%20271L510%20274L514%20279L515%20283L517%20291L517%20300L515%20309L514%20313L513%20317L509%20326L506%20333L505%20334L497%20343L497%20343L489%20349L481%20351L480%20352L471%20352L466%20351L463%20351L454%20347L447%20343L446%20341L441%20334L440%20326L444%20317L446%20315L451%20309L454%20306L460%20300L463%20298L470%20291L471%20290L480%20283L481%20283L489%20277L494%20274L497%20272%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%271.76%27%20stroke-opacity%3D%270.25%27/%3E%3C/svg%3E")
+}
+
+body {
+    background: var(--paper) var(--topo)
+}
+
+.work,.process {
+    background: transparent
+}
+
+.services,.studio {
+    background: rgba(228,226,219,.75) var(--topo)
+}
+
+.contact,.footer {
+    background: #171717 var(--topo-dark)
+}
+
+/* Inverted sections */
+.work,.process {
+    background: #0c0d10 var(--topo-dark);
+    color: #f3f2ef
+}
+
+.work .eyebrow,.work .section-note,.work .project-caption p,.work .project-caption>span,.work .project-tag,.work .portfolio-disclaimer,.work .portfolio-empty,.process .eyebrow,.process .section-note,.process-grid p,.process-grid span {
+    color: #b5b5b0
+}
+
+.filter {
+    color: #f3f2ef;
+    border-color: #555
+}
+
+.filter.active,.filter:hover {
+    background: #f3f2ef;
+    border-color: #f3f2ef;
+    color: #111
+}
+
+.process-grid {
+    border-color: #444
+}
+
+/* One shared origin, so contour lines meet across sections */
+body,.work,.process,.services,.studio,.contact,.footer {
+    background-attachment: fixed;
+    background-position: 0 0
+}
+
+.hero-art {
+    background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(hero.jpg)center/contain no-repeat #171717
+}
+
+.hero-art:before,.hero-art:after {
+    display: none
+}
+
+.hero-art-top,.hero-art-bottom,.hero-art-type {
+    color: #fff;
+    text-shadow: 0 1px 4px #000,0 0 14px #000
+}
+
+.hero-art-type span {
+    color: #ddd
+}
+
+/* Same image treatment for the studio panel */
+.studio-image {
+    background: linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url(detail.jpg) center/contain no-repeat #171717
+}
+
+.studio-image-inner>span,.studio-image-inner small {
+    color: #fff;
+    text-shadow: 0 1px 4px #000,0 0 14px #000
+}
+
+.studio-image-inner em {
+    color: #ddd
+}
+
+.studio-image-inner {
+    border: 0
+}
+
+/* Hover animation for the process steps */
+.process-grid>div{position:relative;padding:25px 16px 20px;transition:transform .3s,background-color .3s}
+/*.process-grid>div::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:3px;background:#f3f2ef;transform:scaleX(0);transform-origin:left;transition:transform .4s}*/
+.process-grid>div:hover{transform:translateY(-8px);background-color:rgba(255,255,255,.08)}
+.process-grid>div:hover::before{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.process-grid>div,.process-grid>div::before{transition:none}.process-grid>div:hover{transform:none}}
+.process-grid>div,.process-grid h3,.process-grid p,.process-grid span{transition:transform .3s,background-color .3s,color .3s}
+.process-grid>div:hover{background-color:#f3f2ef;color:#111}
+.process-grid>div:hover h3,.process-grid>div:hover p,.process-grid>div:hover span{color:#111}
+.process-grid>div:hover::before{background:#111}
+
+/* Full colour inverse on hover */
+.process-grid>div,.process-grid h3,.process-grid p,.process-grid span{transition:transform .3s,background-color .3s,color .3s}
+.process-grid>div:hover{background-color:#f3f2ef;color:#111}
+.process-grid>div:hover h3,.process-grid>div:hover p,.process-grid>div:hover span{color:#111}
+.process-grid>div:hover::before{background:#111}
+
+/* Single project view */
+.back-link{margin-bottom:30px}.gallery-page .gallery-grid:empty{display:none}
+.gallery-page [hidden]{display:none}.gallery-page .project-grid{margin-top:45px}
+
+/* Login page */
+.login-page{max-width:620px;margin:auto;padding-top:80px}.login-page h1{font-size:clamp(52px,9vw,86px);margin:22px 0 35px}.login-page .contact-panel{color:#f5f5f2}.login-page .submit-btn{margin-top:28px}.login-back{margin-top:0}
+.login-page h1{font-size:clamp(34px,10vw,72px);white-space:nowrap}
+.login-page .contact-panel{background:transparent;color:var(--ink);padding:0}
+.login-page .form-grid label,.login-page .form-status{color:#555}
+.login-page .form-grid input{color:var(--ink);border-color:#999}.login-page .form-grid input:focus{border-color:var(--ink)}
+.login-page .submit-btn{background:#111;color:#fff}.login-page .submit-btn:hover{background:#444}
+.login-page{text-align:center}
+.login-page .form-grid label{align-items:center}.login-page .form-grid input{text-align:center}
+.login-page .submit-btn{margin-left:auto;margin-right:auto;justify-content:center}
+.login-page{padding-left:24px;padding-right:24px}

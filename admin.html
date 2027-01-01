@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111" />
+    <title>Studio Admin — Daniel Charles Design Studios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="supabase.js" defer></script>
+    <script src="admin.js?v=2" defer></script>
+    <script src="admin-enquiries.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="mark">DC<span>.</span></span>
+        <span
+          >DANIEL CHARLES<br />
+          <small>DESIGN STUDIOS</small>
+        </span></a
+      >
+      <div class="top-actions">
+        <span class="admin-label">PORTFOLIO MANAGEMENT</span
+        ><a href="index.html">View website ↗</a>
+      </div>
+    </header>
+    <main class="layout" id="app" hidden>
+      <aside class="sidebar">
+        <p class="eyebrow">WORKSPACE</p>
+        <a class="side-link active" href="#projects">Projects</a
+        ><a class="side-link" href="#editor">Add a project</a>
+        <div class="side-note">STUDIO / 001<br />TRINIDAD &amp; TOBAGO</div>
+      </aside>
+      <section class="content">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">CONTENT MANAGEMENT / 01</p>
+            <h1>Your <em>portfolio.</em></h1>
+            <p class="sub">
+              Add, edit and organise the work displayed on your studio website.
+            </p>
+          </div>
+          <button class="secondary" id="export">Export for website</button
+          ><button class="secondary" id="sign-out">Sign out</button
+          ><button class="primary" id="new-project">＋ Add project</button>
+        </div>
+        <div class="notice">Projects and images are saved to Supabase.</div>
+        <div class="stats">
+          <div>
+            <span id="project-count">0</span><small>TOTAL PROJECTS</small>
+          </div>
+          <div><span id="concept-count">0</span><small>CONCEPTS</small></div>
+          <div>
+            <span id="published-count">0</span><small>VISIBLE ON SITE</small>
+          </div>
+        </div>
+        <section id="projects" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">YOUR WORK</p>
+              <h2>Projects library</h2>
+            </div>
+            <div class="toolbar">
+              <input
+                id="search"
+                type="search"
+                placeholder="Search projects…"
+                aria-label="Search projects"
+              /><select id="status-filter" aria-label="Filter by visibility">
+                <option value="all">All projects</option>
+                <option value="published">Visible</option>
+                <option value="draft">Drafts</option>
+              </select>
+            </div>
+          </div>
+          <div id="project-list" class="project-list"></div>
+          <div id="empty-state" class="empty" hidden>
+            <span>＋</span>
+            <h3>No projects yet</h3>
+            <p>
+              Add your first project or concept to start building the portfolio.
+            </p>
+            <button class="primary" id="empty-add">
+              Add your first project
+            </button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Enquiries</h2></div>
+          <div id="enquiry-list">Loading…</div>
+        </section>
+        <section id="editor" class="panel editor-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">PROJECT DETAILS / 02</p>
+              <h2 id="editor-title">Add a project</h2>
+            </div>
+            <span class="step">01 — 04</span>
+          </div>
+          <form id="project-form">
+            <input type="hidden" id="project-id" />
+            <div class="form-grid">
+              <label
+                >Project title *<input
+                  id="title"
+                  required
+                  maxlength="70"
+                  placeholder="e.g. BiskeyTech — Graphic Tee Concept" /></label
+              ><label
+                >Category *<select id="category" required>
+                  <option value="apparel">Apparel Design</option>
+                  <option value="identity">Brand Development</option>
+                  <option value="graphic">Graphic Design</option>
+                  <option value="digital">Content / Digital</option>
+                  <option value="direction">Creative Direction</option>
+                  <option value="other">Other</option>
+                </select></label
+              ><label
+                >Project type *<select id="type" required>
+                  <option>Client Project</option>
+                  <option>Personal Project</option>
+                  <option selected>Concept</option>
+                  <option>Experimental Study</option>
+                </select></label
+              ><label
+                >Year<input
+                  id="year"
+                  type="number"
+                  min="2000"
+                  max="2100"
+                  value="2026" /></label
+              ><label class="wide"
+                >Short description *<textarea
+                  id="description"
+                  required
+                  maxlength="220"
+                  rows="3"
+                  placeholder="What was the idea, objective or creative direction?"
+                ></textarea
+                ><small class="hint"
+                  >Keep this concise; it appears below the project title.</small
+                ></label
+              ><label class="wide"
+                >Cover image *<input
+                  id="cover"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp" /><small class="hint"
+                  >JPG, PNG or WebP. Images are resized for this
+                  prototype.</small
+                ><img
+                  id="cover-preview"
+                  class="preview"
+                  alt="Cover image preview"
+                  hidden /></label
+              ><label class="wide"
+                >Gallery images<input
+                  id="gallery"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple /><small class="hint"
+                  >Optional additional views, mockups or close-ups.</small
+                >
+                <div id="gallery-preview" class="gallery-preview"></div></label
+              ><label class="check-row"
+                ><input id="published" type="checkbox" checked /> Show this
+                project on the public portfolio</label
+              >
+            </div>
+            <div class="form-actions">
+              <button type="button" class="secondary" id="cancel-edit">
+                Cancel</button
+              ><button class="primary" type="submit" id="save-project">
+                Save project <span>↗</span>
+              </button>
+            </div>
+            <p id="form-status" class="status" role="status"></p>
+          </form>
+        </section>
+        <footer>
+          DC. / STUDIO ADMIN <span>Keep creating. Keep refining.</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
