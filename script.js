@@ -24,16 +24,14 @@ const defaultProjects = [
   {id:"sample-2",title:"Monotype",category:"identity",type:"Concept",description:"Brand identity · Art direction",cover:"",year:"2026"},
   {id:"sample-3",title:"Digital Presence",category:"digital",type:"Concept",description:"Web direction · Interface design",cover:"",year:"2026"}
 ];
-function getPortfolioProjects(){
-  try { const saved=JSON.parse(localStorage.getItem("dcStudioProjects")||"null"); return Array.isArray(saved) ? saved : (window.DC_PROJECTS || defaultProjects); }
-  catch { return window.DC_PROJECTS || defaultProjects; }
-}
+let loaded=[];
+function getPortfolioProjects(){ return loaded; }
 function renderPortfolio(filter="all"){
   if(!projectGrid) return;
-  const projects=getPortfolioProjects().filter(p=>p.status!=="draft");
+  const projects=getPortfolioProjects().filter(p=>p.published!==false);
   const visible=projects.filter(p=>filter==="all"||p.category===filter);
   projectGrid.innerHTML=visible.length ? visible.map((p,i)=>`<article class="project-card" data-category="${escapeHTML(p.category||'other')}">
-    <a class="project-photo" href="${p.cover?'gallery.html':'#contact'}" aria-label="View ${escapeHTML(p.title)} project">${p.cover?`<img src="${p.cover}" alt="${escapeHTML(p.title)} project cover" loading="lazy">`:`<div class="project-photo-placeholder">${escapeHTML(p.title)}</div>`}</a>
+    <a class="project-photo" href="${p.cover?'gallery.html?project='+encodeURIComponent(p.id):'#contact'}" aria-label="View ${escapeHTML(p.title)} project">${p.cover?`<img src="${p.cover}" alt="${escapeHTML(p.title)} project cover" loading="lazy">`:`<div class="project-photo-placeholder">${escapeHTML(p.title)}</div>`}</a>
     <div class="project-caption"><div><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.description||p.type||'Studio project')}</p><div class="project-tag">${escapeHTML(p.type||'Project')}</div></div><span>${String(i+1).padStart(2,'0')} ↗</span></div></article>`).join('') : '<p class="portfolio-empty">New work is being prepared for the studio portfolio.</p>';
 }
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -43,7 +41,7 @@ filterButtons.forEach(button=>button.addEventListener("click",()=>{
   filterButtons.forEach(item=>{const selected=item===button;item.classList.toggle("active",selected);item.setAttribute("aria-pressed",String(selected));});
   renderPortfolio(category);
 }));
-renderPortfolio();
+window.DC_READY.then(list=>{loaded=list;renderPortfolio(document.querySelector(".filter.active")?.dataset.filter||"all");});
 
 // Enquiry and quote modes share one form, but label the request differently.
 const tabs = document.querySelectorAll(".contact-tab");
@@ -64,8 +62,8 @@ tabs.forEach(tab => {
   });
 });
 
-// Save each enquiry to Supabase.
-const EMAIL_KEY = "2f69f95b-3fff-4c6d-9b53-ded75c8c6212"; // from web3forms.com
+// Save each enquiry to Supabase, then email a copy.
+const EMAIL_KEY = "YOUR_ACCESS_KEY_HERE"; // from web3forms.com
 const enquiryForm = document.querySelector("#enquiry-form");
 enquiryForm?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -80,12 +78,13 @@ enquiryForm?.addEventListener("submit", async event => {
     mode: data.get("formMode"), name: data.get("name"), email: data.get("email"),
     service: data.get("service"), budget: data.get("budget"), details: data.get("details")
   });
-  button.disabled = false;
   if (error) {
+    button.disabled = false;
     console.error(error);
     note.textContent = "Sorry, your message was not sent. Please email us instead.";
     return;
   }
+  // The enquiry is already saved, so a failed email is only logged.
   try {
     const sent = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
