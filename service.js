@@ -49,3 +49,6 @@ service.includes.forEach(item => {
   li.textContent = item;
   list.appendChild(li);
 });
+
+document.querySelector(".service-cta").href =
+  `index.html?quote=${encodeURIComponent(service.title.replace(".", ""))}#contact`;

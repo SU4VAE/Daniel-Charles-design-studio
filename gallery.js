@@ -6,15 +6,8 @@ toggle.onclick = () => {
   toggle.setAttribute("aria-expanded", String(open));
 };
 
-function loadProjects() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("dcStudioProjects"));
-    if (Array.isArray(saved)) return saved;
-  } catch {}
-  return window.DC_PROJECTS || [];
-}
-
-const projects = loadProjects().filter(p => p.published !== false && p.cover);
+window.DC_READY.then(all => {
+const projects = all.filter(p => p.published !== false && p.cover);
 const chosen = new URLSearchParams(window.location.search).get("project");
 const index = projects.findIndex(p => String(p.id) === chosen);
 const number = i => String(i + 1).padStart(2, "0");
@@ -82,3 +75,4 @@ function showProject(p) {
 if (!grid.children.length) grid.textContent = "No images yet. New work is coming soon.";
 document.querySelector("#viewer-close").onclick = () => viewer.close();
 viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+});
